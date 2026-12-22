@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mody do SPT — Paczka + Lista</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-icons" id="bgIcons" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>MODY DO SPT <span class="tag">SPT 5.0</span></h1>
+        <p class="subtitle" id="syncStatus">Łączenie z chmurą...</p>
+      </div>
+      <button class="btn" id="toggleAdminBtn" type="button">⚙️ Tryb edycji</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span>Postęp pobierania paczki</span>
+        <strong id="progressText">0 / 14 (0%)</strong>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Mini formularz i panel aktualizacji dla kolegi -->
+    <div class="admin-panel" id="adminPanel" style="display: none;">
+      <div class="admin-title">➕ Dodaj nowy mod do paczki</div>
+      
+      <form class="mini-form" id="addModForm">
+        <div class="field">
+          <label for="newModName">Nazwa moda</label>
+          <input type="text" id="newModName" placeholder="np. SAIN - Solarint's AI" required>
+        </div>
+        <div class="field">
+          <label for="newModUrl">Link do moda (The Forge)</label>
+          <input type="url" id="newModUrl" placeholder="https://sp-mod.com..." required>
+        </div>
+        <button class="btn btn-add" type="submit">+ Dodaj</button>
+      </form>
+
+      <div class="publish-bar">
+        <input type="password" id="masterKeyInput" placeholder="Wklej swój X-Master-Key z JSONBin...">
+        <button class="btn btn-publish" id="publishBtn" type="button">☁️ Aktualizuj paczkę dla kolegi</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Szukaj moda po nazwie...">
+      <button class="btn btn-accent" id="openAllBtn">Otwórz niepobrane (14)</button>
+      <button class="btn" id="copyAllBtn">Kopiuj listę tekstową</button>
+      <button class="btn" id="resetBtn">Resetuj odhaczenia</button>
+    </div>
+
+    <ul id="modList"></ul>
+    <div class="empty" id="emptyState">Brak modów pasujących do wyszukiwania.</div>
+  </div>
+
+  <div class="toast" id="toast">Gotowe!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
