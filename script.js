@@ -127,6 +127,7 @@ function updateProgress() {
 
   progressText.textContent = done + " / " + total + " (" + pct + "%)";
   progressFill.style.width = pct + "%";
+  document.querySelector(".progress-wrap").classList.toggle("complete", total > 0 && remaining === 0);
   openAllBtn.textContent = remaining > 0 ? "Otwórz niepobrane (" + remaining + ")" : "Wszystko pobrane ✓";
 }
 
@@ -164,15 +165,19 @@ function renderList() {
     const isDone = checkedIds.includes(mod.id);
     const li = document.createElement("li");
     if (isDone) li.classList.add("done");
+    li.style.setProperty("--i", visibleCount - 1);
 
     const safeName = escapeHtml(mod.name);
     const safeUrl = /^https?:\/\//i.test(mod.url) ? escapeHtml(mod.url) : "#";
     li.innerHTML =
-      '<div class="left">' +
+      '<label class="left">' +
         '<input type="checkbox" ' + (isDone ? "checked" : "") + ' aria-label="Odhacz ' + safeName + '">' +
         '<span class="num">' + (index + 1) + '</span>' +
-        '<span class="mod-name">' + safeName + '</span>' +
-      '</div>' +
+        '<span class="mod-text">' +
+          '<span class="mod-name">' + safeName + '</span>' +
+          '<span class="mod-sub">' + escapeHtml(mod.url.replace(/^https?:\/\/(www\.)?/i, "")) + '</span>' +
+        '</span>' +
+      '</label>' +
       '<div class="actions">' +
         '<button class="copy-btn" type="button">Kopiuj link</button>' +
         '<a class="open-link" href="' + safeUrl + '" target="_blank" rel="noopener">Otwórz ↗</a>' +
@@ -240,7 +245,10 @@ document.getElementById("resetBtn").addEventListener("click", function() {
   showToast("Zresetowano odhaczenia");
 });
 
-loadModsFromCloud();
+modList.classList.add("intro");
+loadModsFromCloud().then(function() {
+  setTimeout(function() { modList.classList.remove("intro"); }, 1200);
+});
 
 const bgIconsContainer = document.getElementById("bgIcons");
 

@@ -479,3 +479,264 @@ body.admin-mode .del-btn {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* ===== Upiększenia v2 ===== */
+
+/* Siatka taktyczna + winieta na tle */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(245, 158, 11, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 158, 11, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at top, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at top, #000 20%, transparent 75%);
+}
+
+/* Karta: pomarańczowy pasek u góry i narożniki jak na celowniku */
+.container {
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+  background-color: rgba(18, 22, 31, 0.92);
+  animation: cardIn 0.5s ease-out both;
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.85;
+}
+
+.container::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  pointer-events: none;
+  border-radius: 10px;
+  background:
+    linear-gradient(var(--accent), var(--accent)) top left / 14px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top left / 2px 14px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top right / 14px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top right / 2px 14px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom left / 14px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom left / 2px 14px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 14px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 2px 14px no-repeat;
+  opacity: 0.35;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Nagłówek */
+h1 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #ffffff 30%, #cbd5e1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+h1 .tag {
+  -webkit-text-fill-color: var(--accent-hover);
+  letter-spacing: 1px;
+}
+
+.subtitle::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  vertical-align: 1px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* Pasek postępu: animowane paski + stan "gotowe" */
+.progress-bar {
+  height: 10px;
+}
+
+.progress-fill {
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.16) 0 8px, transparent 8px 16px),
+    linear-gradient(90deg, #d97706, #fbbf24);
+  background-size: 22px 22px, 100% 100%;
+  animation: stripes 1s linear infinite;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes stripes {
+  to { background-position: 22px 0, 0 0; }
+}
+
+.progress-wrap.complete {
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.12);
+}
+
+.progress-wrap.complete .progress-top strong {
+  color: var(--green);
+}
+
+.progress-wrap.complete .progress-fill {
+  background: linear-gradient(90deg, #059669, #34d399);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.6);
+  animation: none;
+}
+
+/* Lista */
+li {
+  position: relative;
+  overflow: hidden;
+}
+
+li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+li:hover::before {
+  opacity: 1;
+}
+
+li.done::before {
+  background: var(--green);
+  opacity: 0.8;
+}
+
+li:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+#modList.intro li {
+  animation: rowIn 0.4s ease-out both;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+
+@keyframes rowIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.left {
+  cursor: pointer;
+  flex: 1;
+}
+
+.mod-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mod-sub {
+  font-size: 11px;
+  color: #64748b;
+  font-family: Consolas, 'Courier New', monospace;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Własny checkbox */
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 2px solid #3b4659;
+  border-radius: 5px;
+  background: #0d1017;
+  display: grid;
+  place-content: center;
+  transition: all 0.15s ease;
+}
+
+input[type="checkbox"]::after {
+  content: "";
+  width: 10px;
+  height: 6px;
+  border-left: 2.5px solid #090b0f;
+  border-bottom: 2.5px solid #090b0f;
+  transform: rotate(-45deg) scale(0);
+  margin-top: -2px;
+  transition: transform 0.15s ease;
+}
+
+input[type="checkbox"]:hover {
+  border-color: var(--accent);
+}
+
+input[type="checkbox"]:checked {
+  background: var(--green);
+  border-color: var(--green);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
+}
+
+input[type="checkbox"]:checked::after {
+  transform: rotate(-45deg) scale(1);
+}
+
+input[type="checkbox"]:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-bottom); }
+::-webkit-scrollbar-thumb { background: #283144; border-radius: 999px; border: 2px solid var(--bg-bottom); }
+::-webkit-scrollbar-thumb:hover { background: #3b4659; }
+
+::selection {
+  background: rgba(245, 158, 11, 0.35);
+}
+
+/* Telefon */
+@media (max-width: 600px) {
+  body { padding: 16px 10px; }
+  .container { padding: 18px; }
+  h1 { font-size: 21px; letter-spacing: 1px; }
+  li { flex-wrap: wrap; padding: 12px; }
+  .actions { width: 100%; justify-content: flex-end; }
+  .controls .btn { flex: 1; }
+  .toast { left: 12px; right: 12px; bottom: 12px; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
